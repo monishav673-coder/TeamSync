@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TeamSync | Monisha's Team Workspace</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Background decoration -->
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="logo">
+            <div class="logo-icon">T</div>
+            <div>
+                <h2>TeamSync<span>.</span></h2>
+                <small>TEAM WORKSPACE</small>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <span class="live-indicator">
+                <span class="live-dot"></span>
+                LIVE WORKSPACE
+            </span>
+
+            <div class="profile-circle">M</div>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <!-- Hero section -->
+        <section class="hero">
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    ✦ YOUR TEAM. ONE WORKSPACE.
+                </span>
+
+                <h1>
+                    Great teams.<br>
+                    <span>Better together.</span>
+                </h1>
+
+                <p>
+                    Stay connected, track availability and
+                    make teamwork effortless.
+                </p>
+
+                <div class="hero-credit">
+                    <span class="credit-line"></span>
+                    Designed & Developed by <strong>Monisha</strong>
+                </div>
+
+            </div>
+
+            <div class="hero-decoration">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="orbit-center">
+                    <span>✦</span>
+                </div>
+                <div class="floating-tag tag-one">TEAMWORK</div>
+                <div class="floating-tag tag-two">TOGETHER</div>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="overview">
+
+            <div class="stat-card">
+                <div class="stat-icon green-icon">●</div>
+                <div>
+                    <p>Available now</p>
+                    <h2 id="availableCount">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple-icon">✦</div>
+                <div>
+                    <p>Total team members</p>
+                    <h2 id="totalStat">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue-icon">↗</div>
+                <div>
+                    <p>Team availability</p>
+                    <h2 id="availabilityRate">0%</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Team section -->
+        <section class="team-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">OUR PEOPLE</span>
+                    <h2>Meet the team<span>.</span></h2>
+                    <p>Everyone brings something special to the team.</p>
+                </div>
+
+                <div class="team-badge">
+                    ✦ TEAM MEMBERS
+                </div>
+            </div>
+
+            <!-- Search -->
+            <div class="team-controls">
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search by name or role..."
+                    >
+                </div>
+
+                <!-- Filters -->
+                <div class="filter-buttons">
+                    <button class="filter-btn active"
+                            data-filter="all">
+                        All members
+                    </button>
+
+                    <button class="filter-btn"
+                            data-filter="available">
+                        Available
+                    </button>
+
+                    <button class="filter-btn"
+                            data-filter="unavailable">
+                        Unavailable
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Error message -->
+            <p id="errorMessage" class="error-message"></p>
+
+            <!-- Member cards appear here -->
+            <div class="member-grid" id="memberContainer">
+
+                <div class="loading-message">
+                    <span class="loader"></span>
+                    Loading your team...
+                </div>
+
+            </div>
+
+            <!-- Empty state -->
+            <p id="emptyMessage" class="empty-message"
+               style="display:none;">
+                No team members found. Try another search.
+            </p>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+
+            <div class="footer-brand">
+                <div class="footer-logo">T</div>
+                <span>TeamSync.</span>
+            </div>
+
+            <p>
+                Built with creativity and teamwork.
+            </p>
+
+            <p class="footer-credit">
+                © 2026 TeamSync · Crafted by Monisha
+            </p>
+
+        </footer>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
